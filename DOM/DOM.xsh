@@ -635,7 +635,7 @@ xql_ns(object, expr, nsmap, ...)
          i = 0;
          hv_iterinit(maph);
          while (he = hv_iternext(maph)) {
-             int l;
+             STRLEN l;
              if (++nsnum > 10 * mapsize) {
                  mapsize++;
                  nsarr = realloc(nsarr, (10*2*mapsize + 1) * sizeof(char*));

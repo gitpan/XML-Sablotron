@@ -36,6 +36,7 @@
 #include "EXTERN.h"
 #include "perl.h"
 #include "XSUB.h"
+#include "patch.h"
 #include <sablot.h>
 #include <shandler.h>
 #include <sdom.h>
@@ -90,6 +91,33 @@ XHCallbackVector xh_callback_vector;
 #include "SXP/SXP.h"
 #include "Situation/Situation.h"
 
+HV* scheme_handles;
+
+int
+store_handle(SV* sv) {
+    SvREFCNT_inc(sv);
+    static int key = 0;
+    key++;
+    hv_store(scheme_handles, (const char*)&key, sizeof(key), sv, 0);
+    return key;
+}
+
+SV*
+get_handle(int key) {
+    SV** svp = hv_fetch(scheme_handles, (const char*)&key, sizeof(key), 0);
+    if (svp) {
+        return *svp;
+    }
+    return &PL_sv_undef;
+}
+
+void
+free_handle(int key) {
+    SV* sv = get_handle(key);
+    SvREFCNT_dec(sv);
+    hv_delete(scheme_handles, (const char*)&key, sizeof(key), 0);
+}
+
 /*
 ############################################################
 ############################################################
@@ -100,6 +128,9 @@ XHCallbackVector xh_callback_vector;
 
 MODULE = XML::Sablotron	PACKAGE = XML::Sablotron PREFIX = Sablot
 PROTOTYPES: ENABLE
+
+BOOT:
+    scheme_handles = newHV();
 
 ############################################################
 #old non- object interface
@@ -140,7 +171,7 @@ SablotProcess(sheetURI, inputURI, resultURI, params, arguments, result)
 	CODE:
 	
 	if (SvOK(params)) {
-	  if (! SvROK(params) || SvTYPE(SvRV(params)) != SVt_PVAV)
+	  if (! SvROK(params) || !(SvFLAGS(params) & SVt_PVAV))
 	    croak("4-th argument to SablotProcess has to be ARRAYREF");
           params_av = (AV*)SvRV(params);
           size = av_len(params_av) + 1;
@@ -155,7 +186,7 @@ SablotProcess(sheetURI, inputURI, resultURI, params, arguments, result)
 	}
 
 	if (SvOK(arguments)) {
-	  if (! SvROK(arguments) || SvTYPE(SvRV(arguments)) != SVt_PVAV)
+	  if (! SvROK(arguments) || !(SvFLAGS(arguments) & SVt_PVAV))
 	    croak("5-th argument to SablotProcess has to be ARRAYREF");
 	  args_av = (AV*)SvRV(arguments);
 	  size = av_len(args_av) + 1;
