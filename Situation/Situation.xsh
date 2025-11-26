@@ -42,13 +42,13 @@ MODULE  = XML::Sablotron PACKAGE = XML::Sablotron::Situation  PREFIX  = Sablot
 PROTOTYPES: ENABLE
 ##############################################################
 
-int
+IV
 _getNewSituationHandle(object)
         SV*      object
         CODE:
         SablotSituation sit;
         SablotCreateSituation(&sit);
-        RETVAL = (int)sit;
+        RETVAL = PTR2IV(sit);
         OUTPUT:
         RETVAL
 
@@ -108,6 +108,7 @@ int
 getErrorLine(object)
         SV* object
         CODE:
+        RETVAL = 0;
         /* RETVAL = SablotGetErrorLine(SIT_HANDLE(object)); */
         OUTPUT:
         RETVAL

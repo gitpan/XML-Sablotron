@@ -119,7 +119,7 @@ MessageHandlerMakeCodeStub(void *userData, void *processor, int severity,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(severity)));
     XPUSHs(sv_2mortal(newSViv(facility)));
     XPUSHs(sv_2mortal(newSViv(code)));
@@ -167,7 +167,7 @@ MessageHandlerLogStub(void *userData, void *processor, MH_ERROR code,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(code)));
     XPUSHs(sv_2mortal(newSViv(level)));
     foo = fields;
@@ -215,7 +215,7 @@ MessageHandlerErrorStub(void *userData, void *processor, MH_ERROR code,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(code)));
     XPUSHs(sv_2mortal(newSViv(level)));
     foo = fields;
@@ -250,7 +250,7 @@ int SchemeHandlerGetAllStub(void *userData, void *processor,
   GV *gv;
   unsigned long ret = 0;
   SV *value;
-  unsigned int len;
+  STRLEN len;
 
   wrapper = (SV*)userData;
 
@@ -270,7 +270,7 @@ int SchemeHandlerGetAllStub(void *userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSVpv((char*) scheme, strlen(scheme))));
     XPUSHs(sv_2mortal(newSVpv((char*) rest, strlen(rest))));
 
@@ -337,7 +337,7 @@ int SchemeHandlerOpenStub(void *userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSVpv((char*) scheme, strlen(scheme))));
     XPUSHs(sv_2mortal(newSVpv((char*) rest, strlen(rest))));
 
@@ -351,7 +351,7 @@ int SchemeHandlerOpenStub(void *userData, void *processor,
     if ( SvOK(value) ) {
       ret = 0;
       SvREFCNT_inc(value);
-      *handle = (int) value;
+      *handle = store_handle(value);
     } else {
       ret = 100;
       *handle = 0;
@@ -375,7 +375,7 @@ int SchemeHandlerGetStub(void *userData, void *processor,
   GV *gv;
   unsigned long ret = 0;
   SV *value;
-  unsigned int len;
+  STRLEN len;
 
   wrapper = (SV*)userData;
 
@@ -395,8 +395,8 @@ int SchemeHandlerGetStub(void *userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
-    XPUSHs((SV*)handle);
+      XPUSHs(sv_newmortal());
+    XPUSHs(get_handle(handle));
     XPUSHs(sv_2mortal(newSViv(*byteCount)));
     PUTBACK;
 
@@ -453,8 +453,8 @@ int SchemeHandlerPutStub(void *userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
-    XPUSHs((SV*) handle);
+      XPUSHs(sv_newmortal());
+    XPUSHs(get_handle(handle));
     XPUSHs(sv_2mortal(newSVpv((char*) buffer, *byteCount)));
     PUTBACK;
 
@@ -506,14 +506,14 @@ int SchemeHandlerCloseStub(void *userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
-    XPUSHs((SV*) handle);
+      XPUSHs(sv_newmortal());
+    XPUSHs(get_handle(handle));
 
     PUTBACK;
 
     perl_call_sv((SV*)GvCV(gv), 0);
 
-    SvREFCNT_dec((SV*) handle);
+    free_handle(handle);
     ret = 0;
 
     FREETMPS;
@@ -553,7 +553,7 @@ void SAXHandlerStartDocumentStub(void* userData, void *processor)
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         PUTBACK;
         
@@ -593,7 +593,7 @@ void SAXHandlerStartElementStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) name, strlen(name))));
         att = (char**)atts;
@@ -639,7 +639,7 @@ void SAXHandlerEndElementStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) name, strlen(name))));
 
@@ -680,7 +680,7 @@ void SAXHandlerStartNamespaceStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) prefix, strlen(prefix))));
         XPUSHs(sv_2mortal(newSVpv((char*) uri, strlen(uri))));
@@ -722,7 +722,7 @@ void SAXHandlerEndNamespaceStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) prefix, strlen(prefix))));
 
@@ -763,7 +763,7 @@ void SAXHandlerCommentStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) contents, strlen(contents))));
 
@@ -804,7 +804,7 @@ void SAXHandlerPIStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) target, strlen(target))));
         XPUSHs(sv_2mortal(newSVpv((char*) contents, strlen(contents))));
@@ -846,7 +846,7 @@ void SAXHandlerCharactersStub(void* userData, void *processor,
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         XPUSHs(sv_2mortal(newSVpv((char*) contents, length)));
 
@@ -886,7 +886,7 @@ void SAXHandlerEndDocumentStub(void* userData, void *processor)
         if (processor_obj) 
             XPUSHs(processor_obj);
         else
-            XPUSHs(&sv_undef);
+            XPUSHs(sv_newmortal());
 
         PUTBACK;
         
@@ -931,7 +931,7 @@ MiscHandlerDocumentInfoStub(void* userData, void *processor,
     if (processor_obj) 
       XPUSHs(processor_obj);
     else
-      XPUSHs(&sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSVpv((char*) contentType, strlen(contentType))));
     XPUSHs(sv_2mortal(newSVpv((char*) encoding, strlen(encoding))));
 

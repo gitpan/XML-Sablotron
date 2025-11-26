@@ -161,7 +161,7 @@ DOMHandlerGetNodeTypeStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNodeType", G_SCALAR);
@@ -199,7 +199,7 @@ DOMHandlerGetNodeNameStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNodeName", G_SCALAR);
@@ -240,7 +240,7 @@ DOMHandlerGetNodeNameURIStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNodeNameURI", G_SCALAR);
@@ -280,7 +280,7 @@ DOMHandlerGetNodeNameLocalStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNodeNameLocal", G_SCALAR);
@@ -320,7 +320,7 @@ DOMHandlerGetNodeValueStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNodeValue", G_SCALAR);
@@ -358,7 +358,7 @@ DOMHandlerGetNextSiblingStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNextSibling", G_SCALAR);
@@ -395,7 +395,7 @@ DOMHandlerGetPreviousSiblingStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetPreviousSibling", G_SCALAR);
@@ -432,7 +432,7 @@ DOMHandlerGetNextAttrNSStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
      perl_call_method("DHGetNextAttrNS", G_SCALAR);
@@ -469,7 +469,7 @@ DOMHandlerGetPreviousAttrNSStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetPreviousAttrNS", G_SCALAR);
@@ -507,7 +507,7 @@ DOMHandlerGetChildCountStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetChildCount", G_SCALAR);
@@ -544,7 +544,7 @@ DOMHandlerGetAttributeCountStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetAttributeCount", G_SCALAR);
@@ -581,7 +581,7 @@ DOMHandlerGetNamespaceCountStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetNamespaceCount", G_SCALAR);
@@ -617,7 +617,7 @@ DOMHandlerGetChildNoStub( SXP_Node node, int index, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(index)));
     PUTBACK;
 
@@ -655,7 +655,7 @@ DOMHandlerGetAttributeNoStub( SXP_Node node, int index, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(index)));
     PUTBACK;
 
@@ -693,7 +693,7 @@ DOMHandlerGetNamespaceNoStub( SXP_Node node, int index, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     XPUSHs(sv_2mortal(newSViv(index)));
     PUTBACK;
 
@@ -731,7 +731,7 @@ DOMHandlerGetParentStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetParent", G_SCALAR);
@@ -768,7 +768,7 @@ DOMHandlerGetOwnerDocumentStub( SXP_Node node, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHGetOwnerDocument", G_SCALAR);
@@ -808,11 +808,11 @@ DOMHandlerCompareNodesStub( SXP_Node node1, SXP_Node node2, void *userData )
     if (node1_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node1_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     if (node2_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node2_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     PUTBACK;
 
     perl_call_method("DHCompareNodes", G_SCALAR);
@@ -883,7 +883,7 @@ DOMHandlerGetNodeWithIDStub( SXP_Document doc, const SXP_char* id, void *userDat
     if (doc_obj) 
       XPUSHs(sv_2mortal(newRV_inc(doc_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     /* !!! This can be a bad trap, if typedef of SXP_char changes !!! */
     XPUSHs(sv_2mortal(newSVpv(id, strlen(id))));
     PUTBACK;
@@ -921,7 +921,7 @@ DOMHandlerFreeBufferStub( SXP_Node node, SXP_char *buff, void *userData )
     if (node_obj) 
       XPUSHs(sv_2mortal(newRV_inc(node_obj)));
     else
-      XPUSHs(&PL_sv_undef);
+      XPUSHs(sv_newmortal());
     
     /* !!! This can be a trap, if typedef of SXP_char changes !!! */
     XPUSHs(sv_2mortal(newSVpv(buff, 0)));
